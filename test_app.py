@@ -28,3 +28,15 @@ def test_lista_tarefas_cadastradas():
 
     assert len(tarefas) == 1
     assert tarefas[0]["nome"] == "Revisar o workflow"
+
+
+def test_adicionar_tarefa_com_outro_nome():
+    gerenciador = GerenciadorTarefas()
+
+    gerenciador.adicionar("Revisar GitHub Actions")
+    tarefas = gerenciador.listar()
+
+    assert len(tarefas) == 1
+    assert tarefas[0]["nome"] == "Revisar GitHub Actions"
+    assert tarefas[0]["id"] == 1
+    assert tarefas[0]["concluida"] is False
