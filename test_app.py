@@ -37,6 +37,6 @@ def test_adicionar_tarefa_com_outro_nome():
     tarefas = gerenciador.listar()
 
     assert len(tarefas) == 1
-    assert tarefas[0]["nome"] == "Tarefa incorreta proposital"
+    assert tarefas[0]["nome"] == "Revisar GitHub Actions"
     assert tarefas[0]["id"] == 1
     assert tarefas[0]["concluida"] is False
